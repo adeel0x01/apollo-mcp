@@ -1,0 +1,20 @@
+[
+  {
+    "capabilityId": "search_tasks",
+    "validInput": { "due_today": true },
+    "providerResponses": [{ "tasks": [{ "id": "task-example" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/tasks/search", "body": { "due_today": true, "page": 1, "per_page": 25 } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "tasks": [{ "id": "task-example" }] } },
+    "invalidInputs": [{ "per_page": 0 }]
+  },
+  {
+    "capabilityId": "create_tasks",
+    "validInput": { "tasks": [{ "user_id": "user-example", "type": "action_item", "note": "Follow up" }] },
+    "providerResponses": [{ "tasks": [{ "id": "task-created" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/tasks/bulk_create", "body": { "tasks": [{ "user_id": "user-example", "status": "scheduled", "type": "action_item", "note": "Follow up" }] } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "tasks": [{ "id": "task-created" }] } },
+    "invalidInputs": [{ "tasks": [] }]
+  }
+]

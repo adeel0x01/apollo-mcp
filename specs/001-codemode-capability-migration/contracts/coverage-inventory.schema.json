@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apollo-mcp.local/schemas/coverage-inventory-v1.json",
+  "title": "Apollo Public Operation Coverage Inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "operations"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "capturedAt", "sha256"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "capturedAt": { "type": "string", "format": "date-time" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationKey",
+          "operationId",
+          "method",
+          "path",
+          "domain",
+          "summary",
+          "deprecated",
+          "status",
+          "capabilityIds",
+          "reason"
+        ],
+        "properties": {
+          "operationKey": { "type": "string", "minLength": 3, "maxLength": 400 },
+          "operationId": { "type": ["string", "null"], "maxLength": 200 },
+          "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+          "path": { "type": "string", "pattern": "^/", "maxLength": 300 },
+          "domain": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "summary": { "type": "string", "maxLength": 500 },
+          "deprecated": { "type": "boolean" },
+          "status": {
+            "enum": ["available", "deferred", "provider_unavailable", "restricted"]
+          },
+          "capabilityIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+          },
+          "reason": { "type": ["string", "null"], "maxLength": 500 }
+        }
+      }
+    }
+  }
+}

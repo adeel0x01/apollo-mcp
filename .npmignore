@@ -1,0 +1,14 @@
+node_modules/
+src/
+tests/
+specs/
+.specify/
+.agents/
+.github/
+.git/
+.env*
+*.log
+*.tmp
+*.swp
+tsconfig.json
+CLAUDE.md

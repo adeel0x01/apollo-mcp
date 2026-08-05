@@ -1,0 +1,56 @@
+[
+  {
+    "capabilityId": "search_accounts",
+    "validInput": { "q_keywords": "Example Corp" },
+    "providerResponses": [{ "accounts": [{ "id": "account-example" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/accounts/search", "body": { "q_organization_name": "Example Corp", "page": 1, "per_page": 25 } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "accounts": [{ "id": "account-example" }] } },
+    "invalidInputs": [{ "per_page": 101 }]
+  },
+  {
+    "capabilityId": "get_account",
+    "validInput": { "account_id": "account-example" },
+    "providerResponses": [{ "account": { "id": "account-example" } }],
+    "providerTranscript": [{ "method": "GET", "path": "/accounts/account-example" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "account": { "id": "account-example" } } },
+    "invalidInputs": [{ "account_id": "" }]
+  },
+  {
+    "capabilityId": "create_account",
+    "validInput": { "name": "Example Corp", "domain": "example.com" },
+    "providerResponses": [{ "account": { "id": "account-created" } }],
+    "providerTranscript": [{ "method": "POST", "path": "/accounts", "body": { "name": "Example Corp", "domain": "example.com" } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "account": { "id": "account-created" } } },
+    "invalidInputs": [{ "name": "" }]
+  },
+  {
+    "capabilityId": "update_account",
+    "validInput": { "account_id": "account-example", "industry": "Software" },
+    "providerResponses": [{ "account": { "id": "account-example", "industry": "Software" } }],
+    "providerTranscript": [{ "method": "PATCH", "path": "/accounts/account-example", "body": { "industry": "Software" } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "account": { "id": "account-example", "industry": "Software" } } },
+    "invalidInputs": [{ "account_id": "account-example" }]
+  },
+  {
+    "capabilityId": "bulk_create_accounts",
+    "validInput": { "accounts": [{ "name": "Example Corp", "domain": "example.com" }], "append_label_names": ["Priority"] },
+    "providerResponses": [{ "accounts": [{ "id": "account-created" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/accounts/bulk_create", "body": { "accounts": [{ "name": "Example Corp", "domain": "example.com" }], "append_label_names": ["Priority"], "run_dedupe": false } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "accounts": [{ "id": "account-created" }] } },
+    "invalidInputs": [{ "accounts": [] }, { "accounts": [{}] }]
+  },
+  {
+    "capabilityId": "list_account_stages",
+    "validInput": {},
+    "providerResponses": [{ "account_stages": [{ "id": "stage-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/account_stages" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "account_stages": [{ "id": "stage-example" }] } },
+    "invalidInputs": [null]
+  }
+]

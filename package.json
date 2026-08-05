@@ -7,11 +7,22 @@
     "apollo-mcp": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "coverage",
+    "SECURITY.md"
   ],
   "scripts": {
-    "build": "tsc && shx chmod +x dist/index.js",
+    "build": "shx rm -rf dist && tsc && shx chmod +x dist/index.js",
     "dev": "tsc --watch",
+    "pretest": "npm run build",
+    "test": "node tests/helpers/run-test-suite.mjs unit contract integration",
+    "test:unit": "node tests/helpers/run-test-suite.mjs unit",
+    "test:contract": "node tests/helpers/run-test-suite.mjs contract",
+    "test:integration": "node tests/helpers/run-test-suite.mjs integration",
+    "test:performance": "node tests/helpers/run-test-suite.mjs performance",
+    "test:package": "node --test tests/integration/package-smoke.test.mjs",
+    "coverage:validate": "node scripts/generate-apollo-coverage.mjs validate",
+    "coverage:refresh": "node scripts/generate-apollo-coverage.mjs refresh",
     "prepare": "npm run build"
   },
   "keywords": [
@@ -26,8 +37,20 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.10.0",
-    "zod": "^3.25.0"
+    "@modelcontextprotocol/sdk": "~1.28.0",
+    "quickjs-emscripten": "~0.32.0",
+    "zod": "^3.25.0",
+    "zod-to-json-schema": "~3.25.0"
+  },
+  "overrides": {
+    "@hono/node-server": "2.1.0",
+    "body-parser": "2.3.0",
+    "brace-expansion": "1.1.18",
+    "express-rate-limit": "8.6.2",
+    "fast-uri": "3.1.5",
+    "hono": "4.12.34",
+    "ip-address": "10.4.0",
+    "qs": "6.15.3"
   },
   "devDependencies": {
     "@types/node": "^22",
@@ -35,6 +58,6 @@
     "typescript": "^5.8.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }

@@ -1,0 +1,87 @@
+[
+  {
+    "capabilityId": "search_contacts",
+    "validInput": { "contact_emails": ["contact@example.test"] },
+    "providerResponses": [{ "contacts": [{ "id": "contact-example" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/contacts/search", "body": { "contact_emails": ["contact@example.test"], "page": 1, "per_page": 25 } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "contacts": [{ "id": "contact-example" }] } },
+    "invalidInputs": [{ "page": 0 }]
+  },
+  {
+    "capabilityId": "get_contact",
+    "validInput": { "contact_id": "contact-example" },
+    "providerResponses": [{ "contact": { "id": "contact-example", "labels": [] } }],
+    "providerTranscript": [{ "method": "GET", "path": "/contacts/contact-example" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "contact": { "id": "contact-example", "labels": [] } } },
+    "invalidInputs": [{ "contact_id": "" }]
+  },
+  {
+    "capabilityId": "create_contact",
+    "validInput": { "first_name": "Example", "last_name": "Person", "email": "person@example.test" },
+    "providerResponses": [{ "contact": { "id": "contact-created" } }],
+    "providerTranscript": [{ "method": "POST", "path": "/contacts", "body": { "first_name": "Example", "last_name": "Person", "email": "person@example.test", "run_dedupe": true } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "contact": { "id": "contact-created" } } },
+    "invalidInputs": [{ "first_name": "Example" }]
+  },
+  {
+    "capabilityId": "update_contact",
+    "validInput": { "contact_id": "contact-example", "title": "Finance Leader" },
+    "providerResponses": [{ "contact": { "id": "contact-example", "title": "Finance Leader" } }],
+    "providerTranscript": [{ "method": "PATCH", "path": "/contacts/contact-example", "body": { "title": "Finance Leader" } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "contact": { "id": "contact-example", "title": "Finance Leader" } } },
+    "invalidInputs": [{ "contact_id": "contact-example" }],
+    "additionalCases": [{
+      "name": "label replacement is destructive",
+      "validInput": { "contact_id": "contact-example", "label_names": ["Replacement"] },
+      "providerResponses": [{ "contact": { "id": "contact-example", "labels": [{ "name": "Replacement" }] } }],
+      "providerTranscript": [{ "method": "PATCH", "path": "/contacts/contact-example", "body": { "label_names": ["Replacement"] } }],
+      "expectedEffects": ["state_changing", "destructive"],
+      "expectedOutcome": { "status": "success", "data": { "contact": { "id": "contact-example", "labels": [{ "name": "Replacement" }] } } }
+    }]
+  },
+  {
+    "capabilityId": "bulk_create_contacts",
+    "validInput": { "contacts": [{ "first_name": "Example", "last_name": "One", "email": "one@example.test" }] },
+    "providerResponses": [{ "contacts": [{ "id": "contact-one" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/contacts/bulk_create", "body": { "contacts": [{ "first_name": "Example", "last_name": "One", "email": "one@example.test" }] } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "contacts": [{ "id": "contact-one" }] } },
+    "invalidInputs": [{ "contacts": [] }]
+  },
+  {
+    "capabilityId": "append_contact_labels",
+    "validInput": { "contact_id": "contact-example", "label_names": ["Priority", "New List"] },
+    "providerResponses": [
+      { "contact": { "id": "contact-example", "labels": [{ "name": "Existing" }, { "name": "priority" }] } },
+      { "contact": { "id": "contact-example", "labels": [{ "name": "Existing" }, { "name": "priority" }, { "name": "New List" }] } }
+    ],
+    "providerTranscript": [
+      { "method": "GET", "path": "/contacts/contact-example" },
+      { "method": "PATCH", "path": "/contacts/contact-example", "body": { "label_names": ["Existing", "priority", "New List"] } }
+    ],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "contact": { "id": "contact-example", "labels": [{ "name": "Existing" }, { "name": "priority" }, { "name": "New List" }] } } },
+    "invalidInputs": [{ "contact_id": "contact-example", "label_names": [] }],
+    "additionalCases": [{
+      "name": "existing labels produce no-op without patch",
+      "validInput": { "contact_id": "contact-example", "label_names": ["priority"] },
+      "providerResponses": [{ "contact": { "id": "contact-example", "labels": [{ "name": "Priority" }] } }],
+      "providerTranscript": [{ "method": "GET", "path": "/contacts/contact-example" }],
+      "expectedEffects": ["state_changing"],
+      "expectedOutcome": { "status": "no_op", "data": { "contact": { "id": "contact-example", "labels": [{ "name": "Priority" }] } } }
+    }]
+  },
+  {
+    "capabilityId": "list_contact_stages",
+    "validInput": {},
+    "providerResponses": [{ "contact_stages": [{ "id": "stage-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/contact_stages" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "contact_stages": [{ "id": "stage-example" }] } },
+    "invalidInputs": [null]
+  }
+]

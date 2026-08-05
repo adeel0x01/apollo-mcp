@@ -1,0 +1,37 @@
+[
+  {
+    "capabilityId": "search_people",
+    "validInput": { "person_titles": ["CFO"] },
+    "providerResponses": [{ "people": [{ "id": "person-example" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/mixed_people/api_search", "body": { "person_titles": ["CFO"], "page": 1, "per_page": 25 } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "people": [{ "id": "person-example" }] } },
+    "invalidInputs": [{ "page": 0 }]
+  },
+  {
+    "capabilityId": "enrich_person",
+    "validInput": { "email": "prospect@example.test" },
+    "providerResponses": [{ "person": { "id": "person-example", "email": "prospect@example.test" } }],
+    "providerTranscript": [{ "method": "POST", "path": "/people/match", "body": { "email": "prospect@example.test" } }],
+    "expectedEffects": ["read_only", "credit_consuming"],
+    "expectedOutcome": { "status": "success", "data": { "person": { "id": "person-example", "email": "prospect@example.test" } } },
+    "invalidInputs": [{}, { "reveal_phone_number": true, "email": "prospect@example.test" }],
+    "additionalCases": [{
+      "name": "phone reveal adds outbound effect",
+      "validInput": { "email": "prospect@example.test", "reveal_phone_number": true, "webhook_url": "https://hooks.example.test/apollo" },
+      "providerResponses": [{ "person": { "id": "person-example" } }],
+      "providerTranscript": [{ "method": "POST", "path": "/people/match", "body": { "email": "prospect@example.test", "reveal_phone_number": true, "webhook_url": "https://hooks.example.test/apollo" } }],
+      "expectedEffects": ["read_only", "credit_consuming", "outbound"],
+      "expectedOutcome": { "status": "success", "data": { "person": { "id": "person-example" } } }
+    }]
+  },
+  {
+    "capabilityId": "bulk_enrich_people",
+    "validInput": { "details": [{ "email": "one@example.test" }, { "linkedin_url": "https://www.linkedin.com/in/example-two" }] },
+    "providerResponses": [{ "matches": [{ "id": "person-one" }, { "id": "person-two" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/people/bulk_match", "body": { "details": [{ "email": "one@example.test" }, { "linkedin_url": "https://www.linkedin.com/in/example-two" }] } }],
+    "expectedEffects": ["read_only", "credit_consuming"],
+    "expectedOutcome": { "status": "success", "data": { "matches": [{ "id": "person-one" }, { "id": "person-two" }] } },
+    "invalidInputs": [{ "details": [] }, { "details": [{}] }]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "capabilityId": "list_labels",
+    "validInput": { "modality": "contacts" },
+    "providerResponses": [[
+      { "id": "label-contact", "name": "Contacts", "modality": "contacts" },
+      { "id": "label-account", "name": "Accounts", "modality": "accounts" }
+    ]],
+    "providerTranscript": [{ "method": "GET", "path": "/labels" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": [{ "id": "label-contact", "name": "Contacts", "modality": "contacts" }] },
+    "invalidInputs": [{ "modality": "people" }]
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "capabilityId": "list_deals",
+    "validInput": {},
+    "providerResponses": [{ "opportunities": [{ "id": "deal-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/opportunities/search", "query": { "page": 1, "per_page": 25 } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "opportunities": [{ "id": "deal-example" }] } },
+    "invalidInputs": [{ "page": 0 }]
+  },
+  {
+    "capabilityId": "get_deal",
+    "validInput": { "deal_id": "deal-example" },
+    "providerResponses": [{ "opportunity": { "id": "deal-example" } }],
+    "providerTranscript": [{ "method": "GET", "path": "/opportunities/deal-example" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "opportunity": { "id": "deal-example" } } },
+    "invalidInputs": [{ "deal_id": "" }]
+  },
+  {
+    "capabilityId": "create_deal",
+    "validInput": { "name": "Example Renewal", "amount": 1000 },
+    "providerResponses": [{ "opportunity": { "id": "deal-created" } }],
+    "providerTranscript": [{ "method": "POST", "path": "/opportunities", "body": { "name": "Example Renewal", "amount": 1000 } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "opportunity": { "id": "deal-created" } } },
+    "invalidInputs": [{ "name": "" }]
+  },
+  {
+    "capabilityId": "update_deal",
+    "validInput": { "deal_id": "deal-example", "name": "Example Renewal" },
+    "providerResponses": [{ "opportunity": { "id": "deal-example", "name": "Example Renewal" } }],
+    "providerTranscript": [{ "method": "PATCH", "path": "/opportunities/deal-example", "body": { "name": "Example Renewal" } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "opportunity": { "id": "deal-example", "name": "Example Renewal" } } },
+    "invalidInputs": [{ "deal_id": "deal-example" }]
+  },
+  {
+    "capabilityId": "list_deal_stages",
+    "validInput": {},
+    "providerResponses": [{ "deal_stages": [{ "id": "deal-stage-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/opportunity_stages" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "deal_stages": [{ "id": "deal-stage-example" }] } },
+    "invalidInputs": [null]
+  }
+]

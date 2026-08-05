@@ -1,0 +1,64 @@
+[
+  {
+    "capabilityId": "search_sequences",
+    "validInput": { "q_keywords": "Outbound" },
+    "providerResponses": [{ "emailer_campaigns": [{ "id": "sequence-example" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/emailer_campaigns/search", "body": { "q_keywords": "Outbound", "page": 1, "per_page": 25 } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "emailer_campaigns": [{ "id": "sequence-example" }] } },
+    "invalidInputs": [{ "page": 0 }]
+  },
+  {
+    "capabilityId": "add_contacts_to_sequence",
+    "validInput": { "emailer_campaign_id": "sequence-example", "contact_ids": ["contact-example"] },
+    "providerResponses": [{ "contacts_added": 1 }],
+    "providerTranscript": [{ "method": "POST", "path": "/emailer_campaigns/sequence-example/add_contact_ids", "body": { "contact_ids": ["contact-example"] } }],
+    "expectedEffects": ["state_changing", "outbound"],
+    "expectedOutcome": { "status": "success", "data": { "contacts_added": 1 } },
+    "invalidInputs": [{ "emailer_campaign_id": "sequence-example", "contact_ids": [] }]
+  },
+  {
+    "capabilityId": "update_contact_sequence_status",
+    "validInput": { "emailer_campaign_id": "sequence-example", "contact_id": "contact-example", "status": "paused" },
+    "providerResponses": [{ "status": "paused" }],
+    "providerTranscript": [{ "method": "POST", "path": "/emailer_campaigns/sequence-example/update_contact_status", "body": { "contact_id": "contact-example", "status": "paused" } }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "status": "paused" } },
+    "invalidInputs": [{ "emailer_campaign_id": "sequence-example", "contact_id": "contact-example", "status": "invalid" }],
+    "additionalCases": [{
+      "name": "active status adds outbound effect",
+      "validInput": { "emailer_campaign_id": "sequence-example", "contact_id": "contact-example", "status": "active" },
+      "providerResponses": [{ "status": "active" }],
+      "providerTranscript": [{ "method": "POST", "path": "/emailer_campaigns/sequence-example/update_contact_status", "body": { "contact_id": "contact-example", "status": "active" } }],
+      "expectedEffects": ["state_changing", "outbound"],
+      "expectedOutcome": { "status": "success", "data": { "status": "active" } }
+    }]
+  },
+  {
+    "capabilityId": "get_sequence_email_stats",
+    "validInput": { "emailer_campaign_id": "sequence-example" },
+    "providerResponses": [{ "opens": 10, "replies": 2 }],
+    "providerTranscript": [{ "method": "GET", "path": "/emailer_campaigns/sequence-example/email_stats" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "opens": 10, "replies": 2 } },
+    "invalidInputs": [{ "emailer_campaign_id": "" }]
+  },
+  {
+    "capabilityId": "activate_sequence",
+    "validInput": { "emailer_campaign_id": "sequence-example" },
+    "providerResponses": [{ "active": true }],
+    "providerTranscript": [{ "method": "POST", "path": "/emailer_campaigns/sequence-example/approve" }],
+    "expectedEffects": ["state_changing", "outbound"],
+    "expectedOutcome": { "status": "success", "data": { "active": true } },
+    "invalidInputs": [{ "emailer_campaign_id": "" }]
+  },
+  {
+    "capabilityId": "deactivate_sequence",
+    "validInput": { "emailer_campaign_id": "sequence-example" },
+    "providerResponses": [{ "active": false }],
+    "providerTranscript": [{ "method": "POST", "path": "/emailer_campaigns/sequence-example/abort" }],
+    "expectedEffects": ["state_changing"],
+    "expectedOutcome": { "status": "success", "data": { "active": false } },
+    "invalidInputs": [{ "emailer_campaign_id": "" }]
+  }
+]

@@ -1,0 +1,1029 @@
+{
+  "source": {
+    "url": "https://docs.apollo.io/openapi/apollo-rest-api.json",
+    "capturedAt": "2026-08-04T17:14:20.038Z",
+    "sha256": "701b51d2078419b89817027be7efee080b9c9f7faa784fc40fcc375d28aba661"
+  },
+  "operations": [
+    {
+      "operationKey": "GET /account_stages",
+      "operationId": "list-account-stages",
+      "method": "GET",
+      "path": "/account_stages",
+      "domain": "accounts",
+      "summary": "List Account Stages",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "list_account_stages"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /accounts/{id}",
+      "operationId": "get_accounts{id}",
+      "method": "GET",
+      "path": "/accounts/{id}",
+      "domain": "accounts",
+      "summary": "View an Account",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_account"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /contact_stages",
+      "operationId": "list-contact-stages",
+      "method": "GET",
+      "path": "/contact_stages",
+      "domain": "contacts",
+      "summary": "List Contact Stages",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "list_contact_stages"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /contacts/{contact_id}",
+      "operationId": "view-a-contact",
+      "method": "GET",
+      "path": "/contacts/{contact_id}",
+      "domain": "contacts",
+      "summary": "View a Contact",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_contact",
+        "append_contact_labels"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /conversations/{id}",
+      "operationId": "get-conversations-info",
+      "method": "GET",
+      "path": "/conversations/{id}",
+      "domain": "conversations",
+      "summary": "Get Conversations Info",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /conversations/export/{id}",
+      "operationId": "get-conversations-export",
+      "method": "GET",
+      "path": "/conversations/export/{id}",
+      "domain": "conversations",
+      "summary": "Get Conversations Export",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /email_accounts",
+      "operationId": "get-a-list-of-email-accounts",
+      "method": "GET",
+      "path": "/email_accounts",
+      "domain": "miscellaneous",
+      "summary": "Get a List of Email Accounts",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_email_accounts"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /emailer_messages/{id}/activities",
+      "operationId": "get_emailstats",
+      "method": "GET",
+      "path": "/emailer_messages/{id}/activities",
+      "domain": "sequences",
+      "summary": "Check Email Stats",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /emailer_messages/search",
+      "operationId": "emailer_messages/search",
+      "method": "GET",
+      "path": "/emailer_messages/search",
+      "domain": "sequences",
+      "summary": "Search for Outreach Emails",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /emailer_schedules",
+      "operationId": "list-email-schedules",
+      "method": "GET",
+      "path": "/emailer_schedules",
+      "domain": "sequences",
+      "summary": "List Email Schedules",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /fields",
+      "operationId": "get-a-list-of-fields",
+      "method": "GET",
+      "path": "/fields",
+      "domain": "fields",
+      "summary": "Get a List of Fields",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_custom_fields"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /labels",
+      "operationId": "get-a-list-of-all-lists",
+      "method": "GET",
+      "path": "/labels",
+      "domain": "miscellaneous",
+      "summary": "Get a List of All Lists",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "list_labels"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /notes",
+      "operationId": "get-a-list-of-notes",
+      "method": "GET",
+      "path": "/notes",
+      "domain": "miscellaneous",
+      "summary": "Get a List of Notes",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /opportunities/{opportunity_id}",
+      "operationId": "view-deal",
+      "method": "GET",
+      "path": "/opportunities/{opportunity_id}",
+      "domain": "deals",
+      "summary": "View Deal",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_deal"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /opportunities/search",
+      "operationId": "list-all-deals",
+      "method": "GET",
+      "path": "/opportunities/search",
+      "domain": "deals",
+      "summary": "List All Deals",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "list_deals"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /opportunity_stages",
+      "operationId": "list-deal-stages",
+      "method": "GET",
+      "path": "/opportunity_stages",
+      "domain": "deals",
+      "summary": "List Deal Stages",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "list_deal_stages"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /organizations/{id}",
+      "operationId": "get_organizations{id}",
+      "method": "GET",
+      "path": "/organizations/{id}",
+      "domain": "search",
+      "summary": "Get Complete Organization Info",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_organization"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /organizations/{organization_id}/job_postings",
+      "operationId": "organization-jobs-postings",
+      "method": "GET",
+      "path": "/organizations/{organization_id}/job_postings",
+      "domain": "search",
+      "summary": "Organization Job Postings",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_organization_job_postings"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /organizations/enrich",
+      "operationId": "organization-enrichment",
+      "method": "GET",
+      "path": "/organizations/enrich",
+      "domain": "enrichment",
+      "summary": "Organization Enrichment",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "enrich_organization"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /people/{id}",
+      "operationId": "get_people{id}",
+      "method": "GET",
+      "path": "/people/{id}",
+      "domain": "search",
+      "summary": "Get Complete Person Info",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /phone_calls/search",
+      "operationId": "get_phone_callssearch",
+      "method": "GET",
+      "path": "/phone_calls/search",
+      "domain": "calls",
+      "summary": "Search for Calls",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /tasks/{id}",
+      "operationId": "get-a-task",
+      "method": "GET",
+      "path": "/tasks/{id}",
+      "domain": "tasks",
+      "summary": "Get a Task",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /typed_custom_fields",
+      "operationId": "get-a-list-of-all-custom-fields",
+      "method": "GET",
+      "path": "/typed_custom_fields",
+      "domain": "fields",
+      "summary": "Get a List of All Custom Fields",
+      "deprecated": true,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /users/api_profile",
+      "operationId": "get-current-user-profile",
+      "method": "GET",
+      "path": "/users/api_profile",
+      "domain": "other",
+      "summary": "Get Current User Profile",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "GET /users/search",
+      "operationId": "get-a-list-of-users",
+      "method": "GET",
+      "path": "/users/search",
+      "domain": "miscellaneous",
+      "summary": "Get a List of Users",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_users"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "GET /webhook_result/{request_id}",
+      "operationId": "poll-webhook-result",
+      "method": "GET",
+      "path": "/webhook_result/{request_id}",
+      "domain": "miscellaneous",
+      "summary": "Poll Webhook Result",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "PATCH /accounts/{account_id}",
+      "operationId": "update-an-account",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}",
+      "domain": "accounts",
+      "summary": "Update an Account",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "update_account"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "PATCH /contacts/{contact_id}",
+      "operationId": "update-a-contact",
+      "method": "PATCH",
+      "path": "/contacts/{contact_id}",
+      "domain": "contacts",
+      "summary": "Update a Contact",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "update_contact",
+        "append_contact_labels"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "PATCH /fields",
+      "operationId": "update-a-custom-field",
+      "method": "PATCH",
+      "path": "/fields",
+      "domain": "fields",
+      "summary": "Update a Custom Field",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "PATCH /labels/{id}",
+      "operationId": "update-a-list",
+      "method": "PATCH",
+      "path": "/labels/{id}",
+      "domain": "miscellaneous",
+      "summary": "Update a List",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "PATCH /opportunities/{opportunity_id}",
+      "operationId": "update-deal",
+      "method": "PATCH",
+      "path": "/opportunities/{opportunity_id}",
+      "domain": "deals",
+      "summary": "Update Deal",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "update_deal"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "PATCH /tasks/{id}",
+      "operationId": "update-a-task",
+      "method": "PATCH",
+      "path": "/tasks/{id}",
+      "domain": "tasks",
+      "summary": "Update a Task",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /accounts",
+      "operationId": "create-an-account",
+      "method": "POST",
+      "path": "/accounts",
+      "domain": "accounts",
+      "summary": "Create an Account",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "create_account"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /accounts/bulk_create",
+      "operationId": "bulk-create-accounts",
+      "method": "POST",
+      "path": "/accounts/bulk_create",
+      "domain": "accounts",
+      "summary": "Bulk Create Accounts",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "bulk_create_accounts"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /accounts/bulk_update",
+      "operationId": "bulk-update-accounts",
+      "method": "POST",
+      "path": "/accounts/bulk_update",
+      "domain": "accounts",
+      "summary": "Bulk Update Accounts",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /accounts/search",
+      "operationId": "search-for-accounts",
+      "method": "POST",
+      "path": "/accounts/search",
+      "domain": "accounts",
+      "summary": "Search for Accounts",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "search_accounts"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /accounts/update_owners",
+      "operationId": "update-account-ownership",
+      "method": "POST",
+      "path": "/accounts/update_owners",
+      "domain": "accounts",
+      "summary": "Update Account Owner for Multiple Accounts",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /contacts",
+      "operationId": "create-a-contact",
+      "method": "POST",
+      "path": "/contacts",
+      "domain": "contacts",
+      "summary": "Create a Contact",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "create_contact"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /contacts/{contact_id}/opportunities",
+      "operationId": "view-associated-deals",
+      "method": "POST",
+      "path": "/contacts/{contact_id}/opportunities",
+      "domain": "contacts",
+      "summary": "View Associated Deals",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /contacts/bulk_create",
+      "operationId": "bulk-create-contacts",
+      "method": "POST",
+      "path": "/contacts/bulk_create",
+      "domain": "contacts",
+      "summary": "Bulk Create Contacts",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "bulk_create_contacts"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /contacts/bulk_update",
+      "operationId": "bulk-update-contacts",
+      "method": "POST",
+      "path": "/contacts/bulk_update",
+      "domain": "contacts",
+      "summary": "Bulk Update Contacts",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /contacts/search",
+      "operationId": "search-for-contacts",
+      "method": "POST",
+      "path": "/contacts/search",
+      "domain": "contacts",
+      "summary": "Search for Contacts",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "search_contacts"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /contacts/update_owners",
+      "operationId": "update-contact-ownership",
+      "method": "POST",
+      "path": "/contacts/update_owners",
+      "domain": "contacts",
+      "summary": "Update Contact Owner for Multiple Contacts",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /contacts/update_stages",
+      "operationId": "update-contact-stage",
+      "method": "POST",
+      "path": "/contacts/update_stages",
+      "domain": "contacts",
+      "summary": "Update Contact Stage for Multiple Contacts",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /conversations/export",
+      "operationId": "export-conversations",
+      "method": "POST",
+      "path": "/conversations/export",
+      "domain": "conversations",
+      "summary": "Export Conversations",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /conversations/search",
+      "operationId": "search-conversations",
+      "method": "POST",
+      "path": "/conversations/search",
+      "domain": "conversations",
+      "summary": "Search Conversations",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /emailer_campaigns/{sequence_id}/abort",
+      "operationId": "abort-sequence",
+      "method": "POST",
+      "path": "/emailer_campaigns/{sequence_id}/abort",
+      "domain": "sequences",
+      "summary": "Deactivate a Sequence",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "deactivate_sequence"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /emailer_campaigns/{sequence_id}/add_contact_ids",
+      "operationId": "add-contacts-to-sequence",
+      "method": "POST",
+      "path": "/emailer_campaigns/{sequence_id}/add_contact_ids",
+      "domain": "sequences",
+      "summary": "Add Contacts to a Sequence",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "add_contacts_to_sequence"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /emailer_campaigns/{sequence_id}/approve",
+      "operationId": "approve-sequence",
+      "method": "POST",
+      "path": "/emailer_campaigns/{sequence_id}/approve",
+      "domain": "sequences",
+      "summary": "Activate a Sequence",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "activate_sequence"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /emailer_campaigns/{sequence_id}/archive",
+      "operationId": "archive-sequence",
+      "method": "POST",
+      "path": "/emailer_campaigns/{sequence_id}/archive",
+      "domain": "sequences",
+      "summary": "Archive a Sequence",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /emailer_campaigns/activity_feed",
+      "operationId": "get-contact-sequence-activity",
+      "method": "POST",
+      "path": "/emailer_campaigns/activity_feed",
+      "domain": "sequences",
+      "summary": "Get Contact Sequence Activity",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /emailer_campaigns/remove_or_stop_contact_ids",
+      "operationId": "update-contact-status-sequence",
+      "method": "POST",
+      "path": "/emailer_campaigns/remove_or_stop_contact_ids",
+      "domain": "sequences",
+      "summary": "Update Contact Status in a Sequence",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /emailer_campaigns/search",
+      "operationId": "search-for-sequences",
+      "method": "POST",
+      "path": "/emailer_campaigns/search",
+      "domain": "sequences",
+      "summary": "Search for Sequences",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "search_sequences"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /emailer_messages",
+      "operationId": "create-an-email-draft",
+      "method": "POST",
+      "path": "/emailer_messages",
+      "domain": "emailer_messages",
+      "summary": "Create an Email Draft",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /emailer_messages/{id}/send_now",
+      "operationId": "send-email-now",
+      "method": "POST",
+      "path": "/emailer_messages/{id}/send_now",
+      "domain": "emailer_messages",
+      "summary": "Send Email Now",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /emailer_messages/email_send_status",
+      "operationId": "check-email-send-status",
+      "method": "POST",
+      "path": "/emailer_messages/email_send_status",
+      "domain": "emailer_messages",
+      "summary": "Check Email Send Status",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /emailer_messages/get_content",
+      "operationId": "get-email-content",
+      "method": "POST",
+      "path": "/emailer_messages/get_content",
+      "domain": "emailer_messages",
+      "summary": "Get Email Content",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /fields",
+      "operationId": "create-a-custom-field",
+      "method": "POST",
+      "path": "/fields",
+      "domain": "fields",
+      "summary": "Create a Custom Field",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /labels",
+      "operationId": "create-a-list",
+      "method": "POST",
+      "path": "/labels",
+      "domain": "miscellaneous",
+      "summary": "Create a List",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /labels/add_entity_ids_to_label_names",
+      "operationId": "add-records-to-a-list",
+      "method": "POST",
+      "path": "/labels/add_entity_ids_to_label_names",
+      "domain": "miscellaneous",
+      "summary": "Add Records to a List",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /labels/remove_entity_ids_from_label_names",
+      "operationId": "remove-records-from-a-list",
+      "method": "POST",
+      "path": "/labels/remove_entity_ids_from_label_names",
+      "domain": "miscellaneous",
+      "summary": "Remove Records from a List",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /mixed_companies/search",
+      "operationId": "organization-search",
+      "method": "POST",
+      "path": "/mixed_companies/search",
+      "domain": "search",
+      "summary": "Organization Search",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "search_organizations"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /mixed_people/api_search",
+      "operationId": "people-api-search",
+      "method": "POST",
+      "path": "/mixed_people/api_search",
+      "domain": "search",
+      "summary": "People API Search",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "search_people"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /news_articles/search",
+      "operationId": "news_articles_search",
+      "method": "POST",
+      "path": "/news_articles/search",
+      "domain": "search",
+      "summary": "News Articles Search",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /opportunities",
+      "operationId": "create-deal",
+      "method": "POST",
+      "path": "/opportunities",
+      "domain": "deals",
+      "summary": "Create Deal",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "create_deal"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /organizations/bulk_enrich",
+      "operationId": "bulk-organization-enrichment",
+      "method": "POST",
+      "path": "/organizations/bulk_enrich",
+      "domain": "enrichment",
+      "summary": "Bulk Organization Enrichment",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /people/bulk_match",
+      "operationId": "bulk-people-enrichment",
+      "method": "POST",
+      "path": "/people/bulk_match",
+      "domain": "enrichment",
+      "summary": "Bulk People Enrichment",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "bulk_enrich_people"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /people/match",
+      "operationId": "people-enrichment",
+      "method": "POST",
+      "path": "/people/match",
+      "domain": "enrichment",
+      "summary": "People Enrichment",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "enrich_person"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /phone_calls",
+      "operationId": "phonecalls_create",
+      "method": "POST",
+      "path": "/phone_calls",
+      "domain": "calls",
+      "summary": "Create Call Records",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /reports/sync_report",
+      "operationId": "sync-report",
+      "method": "POST",
+      "path": "/reports/sync_report",
+      "domain": "analytics",
+      "summary": "Query Analytics Report",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /sequences",
+      "operationId": "create-sequence",
+      "method": "POST",
+      "path": "/sequences",
+      "domain": "sequences",
+      "summary": "Create a Sequence",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /tasks",
+      "operationId": "create-a-task",
+      "method": "POST",
+      "path": "/tasks",
+      "domain": "tasks",
+      "summary": "Create a Task",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /tasks/{id}/complete",
+      "operationId": "complete-a-task",
+      "method": "POST",
+      "path": "/tasks/{id}/complete",
+      "domain": "tasks",
+      "summary": "Complete a Task",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /tasks/{id}/skip",
+      "operationId": "skip-a-task",
+      "method": "POST",
+      "path": "/tasks/{id}/skip",
+      "domain": "tasks",
+      "summary": "Skip a Task",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "POST /tasks/bulk_create",
+      "operationId": "bulk-create-tasks",
+      "method": "POST",
+      "path": "/tasks/bulk_create",
+      "domain": "tasks",
+      "summary": "Bulk Create Tasks",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "create_tasks"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /tasks/search",
+      "operationId": "search-tasks",
+      "method": "POST",
+      "path": "/tasks/search",
+      "domain": "tasks",
+      "summary": "Search for Tasks",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "search_tasks"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "POST /usage_stats/api_usage_stats",
+      "operationId": "post_apiusage",
+      "method": "POST",
+      "path": "/usage_stats/api_usage_stats",
+      "domain": "miscellaneous",
+      "summary": "View API Usage Stats and Rate Limits",
+      "deprecated": false,
+      "status": "available",
+      "capabilityIds": [
+        "get_api_usage"
+      ],
+      "reason": null
+    },
+    {
+      "operationKey": "PUT /phone_calls/{id}",
+      "operationId": "put_phone_callsupdate",
+      "method": "PUT",
+      "path": "/phone_calls/{id}",
+      "domain": "calls",
+      "summary": "Update Call Records",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    },
+    {
+      "operationKey": "PUT /sequences/{id}",
+      "operationId": "update-sequence",
+      "method": "PUT",
+      "path": "/sequences/{id}",
+      "domain": "sequences",
+      "summary": "Update a Sequence",
+      "deprecated": false,
+      "status": "deferred",
+      "capabilityIds": [],
+      "reason": "Documented by Apollo but deferred to a later capability-expansion feature."
+    }
+  ]
+}

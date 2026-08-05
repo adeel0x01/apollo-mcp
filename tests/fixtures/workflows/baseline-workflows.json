@@ -1,0 +1,136 @@
+[
+  {
+    "workflowId": "person_prospecting",
+    "contracts": ["search_people", "enrich_person"],
+    "acknowledgedEffects": ["credit_consuming"],
+    "expectedCapabilityOrder": ["search_people", "enrich_person"],
+    "providerResponses": [{ "people": [{ "id": "person-example", "email": "prospect@example.test" }] }, { "person": { "id": "person-example" } }],
+    "providerTranscript": [
+      { "method": "POST", "path": "/mixed_people/api_search", "body": { "person_titles": ["CFO"], "page": 1, "per_page": 1 } },
+      { "method": "POST", "path": "/people/match", "body": { "email": "prospect@example.test" } }
+    ],
+    "code": "const found = await apollo.call('search_people', { person_titles: ['CFO'], per_page: 1 }); if (found.status !== 'success') return found; return await apollo.call('enrich_person', { email: found.data.people[0].email });",
+    "failureCase": { "expectedCapabilityOrder": ["search_people"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "organization_research",
+    "contracts": ["search_organizations", "get_organization", "get_organization_job_postings"],
+    "acknowledgedEffects": [],
+    "expectedCapabilityOrder": ["search_organizations", "get_organization", "get_organization_job_postings"],
+    "providerResponses": [{ "organizations": [{ "id": "org-example" }] }, { "organization": { "id": "org-example" } }, { "job_postings": [{ "id": "job-example" }] }],
+    "providerTranscript": [
+      { "method": "POST", "path": "/mixed_companies/search", "body": { "q_organization_name": "Example Corp", "page": 1, "per_page": 1 } },
+      { "method": "GET", "path": "/organizations/org-example" },
+      { "method": "GET", "path": "/organizations/org-example/job_postings" }
+    ],
+    "code": "const search = await apollo.call('search_organizations', { q_organization_name: 'Example Corp', per_page: 1 }); if (search.status !== 'success') return search; const id = search.data.organizations[0].id; const organization = await apollo.call('get_organization', { organization_id: id }); if (organization.status !== 'success') return organization; return await apollo.call('get_organization_job_postings', { organization_id: organization.data.organization.id });",
+    "failureCase": { "expectedCapabilityOrder": ["search_organizations"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "contact_stewardship",
+    "contracts": ["search_contacts", "get_contact", "append_contact_labels", "update_contact"],
+    "acknowledgedEffects": ["state_changing"],
+    "expectedCapabilityOrder": ["search_contacts", "get_contact", "append_contact_labels", "update_contact"],
+    "providerResponses": [
+      { "contacts": [{ "id": "contact-example" }] },
+      { "contact": { "id": "contact-example", "labels": [{ "name": "Existing" }] } },
+      { "contact": { "id": "contact-example", "labels": [{ "name": "Existing" }] } },
+      { "contact": { "id": "contact-example", "labels": [{ "name": "Existing" }, { "name": "Priority" }] } },
+      { "contact": { "id": "contact-example", "title": "Finance Leader" } }
+    ],
+    "providerTranscript": [
+      { "method": "POST", "path": "/contacts/search", "body": { "contact_emails": ["contact@example.test"], "page": 1, "per_page": 1 } },
+      { "method": "GET", "path": "/contacts/contact-example" },
+      { "method": "GET", "path": "/contacts/contact-example" },
+      { "method": "PATCH", "path": "/contacts/contact-example", "body": { "label_names": ["Existing", "Priority"] } },
+      { "method": "PATCH", "path": "/contacts/contact-example", "body": { "title": "Finance Leader" } }
+    ],
+    "code": "const search = await apollo.call('search_contacts', { contact_emails: ['contact@example.test'], per_page: 1 }); if (search.status !== 'success') return search; const id = search.data.contacts[0].id; const current = await apollo.call('get_contact', { contact_id: id }); if (current.status !== 'success') return current; const labels = await apollo.call('append_contact_labels', { contact_id: current.data.contact.id, label_names: ['Priority'] }); if (!['success', 'no_op'].includes(labels.status)) return labels; return await apollo.call('update_contact', { contact_id: id, title: 'Finance Leader' });",
+    "failureCase": { "expectedCapabilityOrder": ["search_contacts"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "account_stewardship",
+    "contracts": ["search_accounts", "get_account", "update_account"],
+    "acknowledgedEffects": ["state_changing"],
+    "expectedCapabilityOrder": ["search_accounts", "get_account", "update_account"],
+    "providerResponses": [{ "accounts": [{ "id": "account-example" }] }, { "account": { "id": "account-example" } }, { "account": { "id": "account-example", "industry": "Software" } }],
+    "providerTranscript": [
+      { "method": "POST", "path": "/accounts/search", "body": { "q_organization_name": "Example Corp", "page": 1, "per_page": 1 } },
+      { "method": "GET", "path": "/accounts/account-example" },
+      { "method": "PATCH", "path": "/accounts/account-example", "body": { "industry": "Software" } }
+    ],
+    "code": "const search = await apollo.call('search_accounts', { q_keywords: 'Example Corp', per_page: 1 }); if (search.status !== 'success') return search; const current = await apollo.call('get_account', { account_id: search.data.accounts[0].id }); if (current.status !== 'success') return current; return await apollo.call('update_account', { account_id: current.data.account.id, industry: 'Software' });",
+    "failureCase": { "expectedCapabilityOrder": ["search_accounts"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "sequence_onboarding",
+    "contracts": ["search_sequences", "add_contacts_to_sequence", "update_contact_sequence_status"],
+    "acknowledgedEffects": ["state_changing", "outbound"],
+    "expectedCapabilityOrder": ["search_sequences", "add_contacts_to_sequence", "update_contact_sequence_status"],
+    "providerResponses": [{ "emailer_campaigns": [{ "id": "sequence-example" }] }, { "contacts_added": 1 }, { "status": "active" }],
+    "providerTranscript": [
+      { "method": "POST", "path": "/emailer_campaigns/search", "body": { "q_keywords": "Outbound", "page": 1, "per_page": 1 } },
+      { "method": "POST", "path": "/emailer_campaigns/sequence-example/add_contact_ids", "body": { "contact_ids": ["contact-example"] } },
+      { "method": "POST", "path": "/emailer_campaigns/sequence-example/update_contact_status", "body": { "contact_id": "contact-example", "status": "active" } }
+    ],
+    "code": "const search = await apollo.call('search_sequences', { q_keywords: 'Outbound', per_page: 1 }); if (search.status !== 'success') return search; const id = search.data.emailer_campaigns[0].id; const added = await apollo.call('add_contacts_to_sequence', { emailer_campaign_id: id, contact_ids: ['contact-example'] }); if (added.status !== 'success') return added; return await apollo.call('update_contact_sequence_status', { emailer_campaign_id: id, contact_id: 'contact-example', status: 'active' });",
+    "failureCase": { "expectedCapabilityOrder": ["search_sequences"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "sequence_control",
+    "contracts": ["activate_sequence", "get_sequence_email_stats", "deactivate_sequence"],
+    "acknowledgedEffects": ["state_changing", "outbound"],
+    "expectedCapabilityOrder": ["activate_sequence", "get_sequence_email_stats", "deactivate_sequence"],
+    "providerResponses": [{ "active": true }, { "opens": 10 }, { "active": false }],
+    "providerTranscript": [
+      { "method": "POST", "path": "/emailer_campaigns/sequence-example/approve" },
+      { "method": "GET", "path": "/emailer_campaigns/sequence-example/email_stats" },
+      { "method": "POST", "path": "/emailer_campaigns/sequence-example/abort" }
+    ],
+    "code": "const activated = await apollo.call('activate_sequence', { emailer_campaign_id: 'sequence-example' }); if (activated.status !== 'success') return activated; const stats = await apollo.call('get_sequence_email_stats', { emailer_campaign_id: 'sequence-example' }); if (stats.status !== 'success') return stats; return await apollo.call('deactivate_sequence', { emailer_campaign_id: 'sequence-example' });",
+    "failureCase": { "expectedCapabilityOrder": ["activate_sequence"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "deal_lifecycle",
+    "contracts": ["list_deals", "get_deal", "update_deal"],
+    "acknowledgedEffects": ["state_changing"],
+    "expectedCapabilityOrder": ["list_deals", "get_deal", "update_deal"],
+    "providerResponses": [{ "opportunities": [{ "id": "deal-example" }] }, { "opportunity": { "id": "deal-example" } }, { "opportunity": { "id": "deal-example", "name": "Example Renewal" } }],
+    "providerTranscript": [
+      { "method": "GET", "path": "/opportunities/search", "query": { "page": 1, "per_page": 1 } },
+      { "method": "GET", "path": "/opportunities/deal-example" },
+      { "method": "PATCH", "path": "/opportunities/deal-example", "body": { "name": "Example Renewal" } }
+    ],
+    "code": "const list = await apollo.call('list_deals', { per_page: 1 }); if (list.status !== 'success') return list; const current = await apollo.call('get_deal', { deal_id: list.data.opportunities[0].id }); if (current.status !== 'success') return current; return await apollo.call('update_deal', { deal_id: current.data.opportunity.id, name: 'Example Renewal' });",
+    "failureCase": { "expectedCapabilityOrder": ["list_deals"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "task_follow_up",
+    "contracts": ["search_tasks", "create_tasks"],
+    "acknowledgedEffects": ["state_changing"],
+    "expectedCapabilityOrder": ["search_tasks", "create_tasks"],
+    "providerResponses": [{ "tasks": [] }, { "tasks": [{ "id": "task-created" }] }],
+    "providerTranscript": [
+      { "method": "POST", "path": "/tasks/search", "body": { "due_today": true, "page": 1, "per_page": 1 } },
+      { "method": "POST", "path": "/tasks/bulk_create", "body": { "tasks": [{ "user_id": "user-example", "status": "scheduled", "type": "action_item", "note": "Follow up with example contact" }] } }
+    ],
+    "code": "const open = await apollo.call('search_tasks', { due_today: true, per_page: 1 }); if (open.status !== 'success') return open; return await apollo.call('create_tasks', { tasks: [{ user_id: 'user-example', type: 'action_item', note: 'Follow up with example contact' }] });",
+    "failureCase": { "expectedCapabilityOrder": ["search_tasks"], "expectedProviderCalls": 1 }
+  },
+  {
+    "workflowId": "administration_discovery",
+    "contracts": ["get_users", "get_email_accounts", "get_api_usage", "get_custom_fields", "list_labels"],
+    "acknowledgedEffects": [],
+    "expectedCapabilityOrder": ["get_users", "get_email_accounts", "get_api_usage", "get_custom_fields", "list_labels"],
+    "providerResponses": [{ "users": [{ "id": "user-example" }] }, { "email_accounts": [{ "id": "email-example" }] }, { "usage": { "requests": 10 } }, { "fields": [{ "id": "field-example" }] }, [{ "id": "label-example", "modality": "contacts" }]],
+    "providerTranscript": [
+      { "method": "GET", "path": "/users/search" },
+      { "method": "GET", "path": "/email_accounts" },
+      { "method": "POST", "path": "/usage_stats/api_usage_stats", "body": {} },
+      { "method": "GET", "path": "/fields", "query": {} },
+      { "method": "GET", "path": "/labels" }
+    ],
+    "code": "const users = await apollo.call('get_users', {}); if (users.status !== 'success') return users; const emailAccounts = await apollo.call('get_email_accounts', {}); if (emailAccounts.status !== 'success') return emailAccounts; const usage = await apollo.call('get_api_usage', {}); if (usage.status !== 'success') return usage; const fields = await apollo.call('get_custom_fields', {}); if (fields.status !== 'success') return fields; return await apollo.call('list_labels', {});",
+    "failureCase": { "expectedCapabilityOrder": ["get_users"], "expectedProviderCalls": 1 }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "capabilityId": "search_organizations",
+    "validInput": { "q_organization_name": "Example Corp" },
+    "providerResponses": [{ "organizations": [{ "id": "org-example" }] }],
+    "providerTranscript": [{ "method": "POST", "path": "/mixed_companies/search", "body": { "q_organization_name": "Example Corp", "page": 1, "per_page": 25 } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "organizations": [{ "id": "org-example" }] } },
+    "invalidInputs": [{ "per_page": 101 }]
+  },
+  {
+    "capabilityId": "enrich_organization",
+    "validInput": { "domain": "example.com" },
+    "providerResponses": [{ "organization": { "id": "org-example", "domain": "example.com" } }],
+    "providerTranscript": [{ "method": "GET", "path": "/organizations/enrich", "query": { "domain": "example.com" } }],
+    "expectedEffects": ["read_only", "credit_consuming"],
+    "expectedOutcome": { "status": "success", "data": { "organization": { "id": "org-example", "domain": "example.com" } } },
+    "invalidInputs": [{}]
+  },
+  {
+    "capabilityId": "get_organization",
+    "validInput": { "organization_id": "org-example" },
+    "providerResponses": [{ "organization": { "id": "org-example" } }],
+    "providerTranscript": [{ "method": "GET", "path": "/organizations/org-example" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "organization": { "id": "org-example" } } },
+    "invalidInputs": [{ "organization_id": "" }]
+  },
+  {
+    "capabilityId": "get_organization_job_postings",
+    "validInput": { "organization_id": "org-example" },
+    "providerResponses": [{ "job_postings": [{ "id": "job-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/organizations/org-example/job_postings" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "job_postings": [{ "id": "job-example" }] } },
+    "invalidInputs": [{ "organization_id": "" }]
+  }
+]

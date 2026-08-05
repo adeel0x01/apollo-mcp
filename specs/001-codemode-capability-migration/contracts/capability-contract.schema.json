@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apollo-mcp.local/schemas/capability-contract-v1.json",
+  "title": "Apollo Code Mode Capability Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "contractVersion",
+    "kind",
+    "domain",
+    "title",
+    "summary",
+    "availability",
+    "effects",
+    "permissions",
+    "inputSchema",
+    "outputContract",
+    "safetyNotes",
+    "examples",
+    "provenance"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "contractVersion": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "kind": { "enum": ["capability", "flow", "coverage"] },
+    "domain": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "availability": {
+      "enum": ["available", "deferred", "provider_unavailable", "restricted"]
+    },
+    "effects": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["read_only", "state_changing", "credit_consuming", "outbound", "destructive"]
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+    },
+    "inputSchema": { "type": "object" },
+    "outputContract": { "type": "object" },
+    "safetyNotes": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 500 }
+    },
+    "examples": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "input", "code"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "input": { "type": "object" },
+          "code": { "type": "string", "minLength": 1, "maxLength": 4096 }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["method", "path", "source"],
+        "properties": {
+          "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "LOCAL"] },
+          "path": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "source": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "contractVersion"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "contractVersion": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "template": { "type": "string", "minLength": 1, "maxLength": 16384 },
+    "unavailableReason": { "type": ["string", "null"], "maxLength": 500 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "flow" } }, "required": ["kind"] },
+      "then": { "required": ["contracts", "template"] }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "capabilityId": "get_users",
+    "validInput": {},
+    "providerResponses": [{ "users": [{ "id": "user-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/users/search" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "users": [{ "id": "user-example" }] } },
+    "invalidInputs": [null]
+  },
+  {
+    "capabilityId": "get_email_accounts",
+    "validInput": {},
+    "providerResponses": [{ "email_accounts": [{ "id": "email-account-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/email_accounts" }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "email_accounts": [{ "id": "email-account-example" }] } },
+    "invalidInputs": [null]
+  },
+  {
+    "capabilityId": "get_api_usage",
+    "validInput": { "start_time": "2026-08-01T00:00:00Z" },
+    "providerResponses": [{ "usage": { "requests": 10 } }],
+    "providerTranscript": [{ "method": "POST", "path": "/usage_stats/api_usage_stats", "body": { "start_time": "2026-08-01T00:00:00Z" } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "usage": { "requests": 10 } } },
+    "invalidInputs": [{ "start_time": 123 }]
+  },
+  {
+    "capabilityId": "get_custom_fields",
+    "validInput": { "resource_type": "contact" },
+    "providerResponses": [{ "fields": [{ "id": "field-example" }] }],
+    "providerTranscript": [{ "method": "GET", "path": "/fields", "query": { "resource_type": "contact" } }],
+    "expectedEffects": ["read_only"],
+    "expectedOutcome": { "status": "success", "data": { "fields": [{ "id": "field-example" }] } },
+    "invalidInputs": [{ "resource_type": "person" }]
+  }
+]

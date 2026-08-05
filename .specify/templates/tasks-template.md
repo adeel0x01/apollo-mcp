@@ -13,6 +13,10 @@ description: "Task list template for feature implementation"
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
+**Constitutional completion rule**: Every source-changing task includes `npm run build` in its
+definition of done and MUST NOT be checked off or committed until that command passes. Relevant tests
+run with each logical change; final validation runs the complete required suite.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
@@ -248,5 +252,6 @@ With multiple developers:
 - Each user story should be independently completable and testable
 - Verify tests fail before implementing
 - Commit after each task or logical group
+- Run `npm run build` before completing or committing every source-changing task
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

@@ -40,7 +40,9 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+[Gates determined from the active constitution. At minimum, verify provider evidence, side-effect
+safety, state-preservation semantics, secret isolation, source-change build gates, public-boundary
+tests, architecture boundaries, and consistent feature-branch metadata.]
 
 ## Project Structure
 
